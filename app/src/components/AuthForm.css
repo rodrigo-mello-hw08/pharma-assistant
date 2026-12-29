@@ -1,0 +1,25 @@
+.auth-layout { display: grid; grid-template-columns: 1fr 1fr; margin-block: clamp(32px, 8vh, 96px); background: #fffefa; border-radius: 20px; overflow: hidden; border: 1px solid #d8dfd4; }
+.cover { display: flex; flex-direction: column; justify-content: space-between; padding: clamp(28px, 4vw, 60px); color: #f4f8df; background-color: #164a3d; background-image: linear-gradient(#ffffff0a 1px, transparent 1px), linear-gradient(90deg, #ffffff0a 1px, transparent 1px); background-size: 32px 32px; }
+.cover-art { position: relative; width: min(70%, 240px); aspect-ratio: 1; align-self: center; display: grid; place-items: center; border: 1px solid #92b79b; border-radius: 50%; margin: 24px 0 64px; }
+.cover-art::before, .cover-art::after { content: ""; position: absolute; inset: 10%; border: 1px solid #729c85; border-radius: 50%; }
+.cover-art::after { inset: -10%; border-style: dashed; opacity: .55; }
+.cover-art span { font: bold clamp(5rem, 10vw, 9rem)/1 Arial, sans-serif; color: #d5e9ad; }
+.cover p { font-size: clamp(2rem, 4vw, 3.6rem); letter-spacing: -.05em; margin-bottom: 12px; }
+.cover small { color: #d3dfd5; font-size: 1rem; }
+.auth-panel { align-self: center; padding: clamp(28px, 5vw, 76px); }
+.auth-panel > p { color: #54645b; line-height: 1.5; }
+.auth-panel > p { margin-top: 12px; }
+.auth-panel form { display: grid; margin-block: 32px 24px; }
+.auth-panel label { font-weight: 600; font-size: .9rem; margin-bottom: 7px; }
+.auth-panel input { width: 100%; min-height: 46px; border: 1px solid #9fad9f; border-radius: 7px; padding: 9px 12px; margin-bottom: 20px; background: white; color: inherit; }
+.auth-panel form button { padding: 13px; cursor: pointer; border: 0; border-radius: 7px; background: #215d49; color: white; font-weight: 650; }
+.auth-panel form button:hover { background: #164735; }
+.auth-panel form button:disabled { opacity: .65; cursor: wait; }
+@media (max-width: 700px) {
+  .auth-layout { grid-template-columns: 1fr; margin-block: 24px; }
+  .cover { flex-direction: row-reverse; gap: 16px; align-items: center; padding: 24px; }
+  .cover-art { width: 58px; flex-shrink: 0; margin: 0; }
+  .cover-art span { font-size: 2rem; }
+  .cover p { font-size: 1.65rem; margin-bottom: 6px; }
+  .cover small { font-size: .85rem; }
+}

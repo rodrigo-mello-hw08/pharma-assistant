@@ -1,0 +1,13 @@
+.product-card { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; background: #fffefa; border: 1px solid #d8dfd4; border-radius: 14px; padding: 24px; overflow-wrap: anywhere; }
+.product-image { width: 100%; height: 140px; flex-shrink: 0; }
+.product-image:empty { background: #f5f6ef; border-radius: 6px; }
+.product-image img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.product-card h2 { font-size: 1.65rem; letter-spacing: -.04em; }
+.product-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; margin-top: auto; padding-top: 18px; }
+.product-actions strong { font-size: 1.2rem; }
+.product-actions button { width: 40px; height: 40px; border: 0; border-radius: 50%; background: #215d49; color: white; cursor: pointer; font-size: 1.5rem; }
+.product-actions button:hover { background: #164735; }
+.category { font-size: .78rem; font-weight: 650; border-radius: 5px; padding: 4px 9px; background: #e2ebdc; color: #39573a; margin-bottom: 8px; }
+.category[data-category="SKINCARE"] { background: #f6e5d7; color: #754a2f; }
+.category[data-category="HYGIENE"] { background: #ddecee; color: #34565d; }
+.product-card p { color: #54645b; line-height: 1.5; }

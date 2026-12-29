@@ -1,16 +1,31 @@
-# React + Vite
+# Pharma Assistente
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Interface em React para cadastro, login e consulta de produtos.
 
-Currently, two official plugins are available:
+## Executar localmente
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Inicie o serviço `catalog` na porta 8080. Na pasta `app`, execute:
 
-## React Compiler
+```sh
+npm ci
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Abra o endereço exibido pelo Vite. O catálogo fica em `/`, o login em `/login` e o cadastro em `/register`.
 
-## Expanding the Oxlint configuration
+## APIs
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+| Prefixo usado pelo frontend | Destino local |
+| --- | --- |
+| `/api/catalog` | `http://localhost:8080` |
+| `/api/recommendation` | `http://localhost:9090` |
+
+Os destinos ficam em `vite.config.js`. O proxy remove o prefixo antes de encaminhar a requisição. As telas atuais usam apenas o catálogo. Em produção, configure esses encaminhamentos no servidor da aplicação e sirva `index.html` para as rotas do React Router.
+
+## Imagens de produtos
+
+Coloque o arquivo em `src/assets/medicamentos/` e informe seu nome exato no campo `image` do produto, por exemplo `ibuprofeno.png`. O Vite inclui os arquivos no build. Produtos com nome ausente ou desconhecido são exibidos sem foto.
+
+## Verificação
+
+Execute `npm run lint` e `npm run build`. Para conferir o resultado localmente, execute `npm run preview`.
