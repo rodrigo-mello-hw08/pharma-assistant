@@ -8,6 +8,6 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 @Setter
 @ConfigurationProperties(prefix = "app.ai")
 public class AppProperties {
-    private String systemPrompt;
+    private String cartRecommendationPrompt;
     private String ragPrompt;
 }

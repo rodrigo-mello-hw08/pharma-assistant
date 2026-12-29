@@ -65,5 +65,18 @@ export function useCart(userId) {
     })
   }
 
-  return { cart, error, loading: pending > 0, addProduct, refresh: () => enqueue(read) }
+  function removeProduct(productId) {
+    enqueue(async (state, signal) => {
+      if (!state.cart) await read(state, signal)
+      if (!state.cart) return
+
+      const ids = state.cart.products.map(product => product.id)
+      const index = ids.indexOf(productId)
+      if (index < 0) return
+      ids.splice(index, 1)
+      state.cart = await saveCart(userId, state.id, ids, signal)
+    })
+  }
+
+  return { cart, error, loading: pending > 0, addProduct, removeProduct, refresh: () => enqueue(read) }
 }

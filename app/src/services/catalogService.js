@@ -19,7 +19,11 @@ export function register(credentials, signal) {
   return submitCredentials('/register', credentials, signal)
 }
 
-export function listProducts(userId, signal, searchTerm = '') {
-  const path = searchTerm ? '/products/search/' + encodeURIComponent(searchTerm) : '/products'
-  return requestJson(baseUrl + path, { headers: { 'X-User-Id': String(userId) }, signal })
+export function listProducts(userId, signal, name = '', category = '') {
+  const params = new URLSearchParams()
+  const term = name.trim()
+  if (term.length >= 3) params.set('name', term)
+  if (category) params.set('category', category)
+  const query = params.size ? '?' + params.toString() : ''
+  return requestJson(baseUrl + '/products/search' + query, { headers: { 'X-User-Id': String(userId) }, signal })
 }

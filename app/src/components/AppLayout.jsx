@@ -9,7 +9,7 @@ import './AppLayout.css'
 
 export default function AppLayout() {
   const { user, signOut } = useSession()
-  const { cart, error, loading, refresh, addProduct } = useCart(user?.id)
+  const { cart, error, loading, refresh, addProduct, removeProduct } = useCart(user?.id)
   const [open, setOpen] = useState(false)
   const cartButton = useRef(null)
   const count = cart?.products.length ?? 0
@@ -33,8 +33,8 @@ export default function AppLayout() {
       </header>
       {error && !open && <p className="container" role="alert">{error}</p>}
       <div className={open ? 'layout-with-cart' : undefined}>
-        {open && <CartDrawer cart={cart} loading={loading} error={error} onClose={() => setOpen(false)}
-          triggerRef={cartButton} onRetry={refresh} />}
+        {open && <CartDrawer userId={user?.id} cart={cart} loading={loading} error={error} onClose={() => setOpen(false)}
+          triggerRef={cartButton} onRetry={refresh} onRemove={removeProduct} />}
         <div className="page-content"><Outlet context={{ addProduct }} /></div>
       </div>
     </>

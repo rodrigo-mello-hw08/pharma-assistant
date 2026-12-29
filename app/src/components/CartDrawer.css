@@ -24,6 +24,7 @@
 .cart-content ul { padding: 0; margin: 0; list-style: none; }
 .cart-content li { padding: 14px 0; border-bottom: 1px solid #d8dfd4; overflow-wrap: anywhere; }
 .cart-content li span { white-space: nowrap; }
+.cart-item-details { display: grid; gap: 4px; }
 .cart-total { background: #174e40; color: white; font-weight: 600; }
 .cart-total strong { font-size: 1.5rem; }
 @media (prefers-reduced-motion: no-preference) {

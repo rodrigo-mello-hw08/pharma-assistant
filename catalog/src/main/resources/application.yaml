@@ -5,6 +5,11 @@ spring:
   config:
     import: "optional:file:./.env[.properties]"
 
+  ai:
+    mcp:
+      server:
+        protocol: STREAMABLE
+
   datasource:
     url: jdbc:h2:mem:pharmacart
     driver-class-name: org.h2.Driver
