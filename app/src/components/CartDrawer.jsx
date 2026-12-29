@@ -1,6 +1,12 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { currency } from '../utils/currency'
 import './CartDrawer.css'
+
+const suggestions = [
+  'Para o cuidado com a pele, conheça o hidratante facial do catálogo.',
+  'Procurando um item de higiene pessoal? Confira o sabonete líquido.',
+  'Para completar seu kit de higiene bucal, confira o creme dental.',
+]
 
 function groupProducts(products) {
   const items = new Map()
@@ -14,6 +20,13 @@ function groupProducts(products) {
 
 export default function CartDrawer({ cart, loading, error, onClose, onRetry, triggerRef }) {
   const panel = useRef(null)
+  const [suggestion, setSuggestion] = useState(null)
+
+  function suggest() {
+    const options = suggestions.filter(message => message !== suggestion)
+    setSuggestion(options[Math.floor(Math.random() * options.length)])
+  }
+
   useEffect(() => {
     function handleKeyDown(event) {
       if (event.key !== 'Escape' || event.defaultPrevented) return
@@ -29,7 +42,10 @@ export default function CartDrawer({ cart, loading, error, onClose, onRetry, tri
       <div className="cart-panel">
         <div className="cart-heading">
           <h2 id="cart-title">Seu carrinho</h2>
-          <button type="button" onClick={() => { triggerRef.current?.focus(); onClose() }}>Fechar</button>
+          <div className="cart-heading-actions">
+            <button type="button" onClick={suggest}>Sugerir</button>
+            <button type="button" onClick={() => { triggerRef.current?.focus(); onClose() }}>Fechar</button>
+          </div>
         </div>
         <div className="cart-content" aria-busy={loading}>
           {error && <div role="alert"><p>{error}</p><button onClick={onRetry}>Tentar novamente</button></div>}
@@ -42,6 +58,9 @@ export default function CartDrawer({ cart, loading, error, onClose, onRetry, tri
               </li>
             ))}</ul>
           ) : !loading && !error && <p>Seu carrinho está vazio.</p>}
+          <div aria-live="polite">
+            {suggestion && <p className="cart-suggestion">{suggestion}</p>}
+          </div>
         </div>
         {(cart || (!error && !loading)) && <footer className="cart-total">
           <span>Total do carrinho</span><strong>{currency.format(cart?.total ?? 0)}</strong>

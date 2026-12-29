@@ -36,7 +36,7 @@ Valide os DTOs com `spring-boot-starter-validation` e receba os corpos JSON com 
 | `POST /login` | JSON com `login` e `password` | `200` com `id` e `login` |
 | `GET /products` | Header `X-User-Id` | `200` com produtos ordenados por ID |
 | `GET /products/{id}` | Header `X-User-Id` | `200` com o produto |
-| `GET /products/search/{term}` | Header `X-User-Id` e trecho do nome com pelo menos 3 caracteres | `200` com os produtos encontrados, ordenados por ID. A busca ignora maiúsculas e minúsculas. Termos mais curtos geram `400`. |
+| `GET /products/search` | Header `X-User-Id` e filtros opcionais `name`, `id`, `category` e `activeIngredient` | `200` com os produtos que atendem a todos os filtros, ordenados por ID. Sem filtros, lista todo o catálogo. |
 | `POST /cart` ou `POST /cart/` | Header `X-User-Id` e JSON com `productIds` | `201` com o carrinho e sua URL no header `Location` |
 | `GET /cart/{id}` | Header `X-User-Id` | `200` com o carrinho do proprietário |
 | `PUT /cart/{id}` | Header `X-User-Id` e JSON com `productIds` | `200` com o carrinho atualizado |
@@ -46,6 +46,10 @@ Por exemplo, envie `{"login":"rodrigo","password":"12345678"}` a `POST /login`. 
 Para substituir todos os itens, envie `{"productIds":[2]}` por `PUT` à URL devolvida em `Location`, com o mesmo header de usuário. Enviar `{"productIds":[]}` esvazia o carrinho. Uma alteração rejeitada preserva os itens anteriores.
 
 O handler global do pacote `exception` retorna erros no formato `{"status":404,"mensagem":"Carrinho não encontrado."}`. Entradas inválidas geram `400`. Recursos ausentes e carrinhos de outro usuário geram `404`. Credenciais incorretas, cadastro duplicado e falhas inesperadas usam o erro genérico `500` com a mensagem `Erro interno do servidor.`.
+
+### Busca de produtos
+
+Use, por exemplo, `GET /products/search?name=Para&id=1&id=2&category=medication&activeIngredient=cet`. Repita `id` para selecionar qualquer um dos IDs positivos informados. Nome e princípio ativo aceitam trechos de pelo menos três caracteres após remover espaços nas extremidades. A categoria aceita um valor completo de `MEDICATION`, `SKINCARE` ou `HYGIENE`. Os filtros de texto ignoram maiúsculas e minúsculas. Filtros vazios ou inválidos retornam `400`. Uma busca válida sem resultados retorna `[]`.
 
 ## Banco de dados
 

@@ -35,12 +35,40 @@ class CatalogEndpointsTests {
 
     @Test
     void searchesByPartialNameIgnoringCase() throws Exception {
-        mvc.perform(get("/products/search/aCe").header(HEADER, 1))
+        mvc.perform(get("/products/search").param("name", " aCe ").header(HEADER, 1))
                 .andExpect(status().isOk()).andExpect(jsonPath("$", hasSize(1)))
                 .andExpect(jsonPath("$[0].name").value("Paracetamol"));
-        mvc.perform(get("/products/search/zzz").header(HEADER, 1))
+        mvc.perform(get("/products/search").param("name", "a%_").header(HEADER, 1))
                 .andExpect(status().isOk()).andExpect(jsonPath("$").isEmpty());
-        expectError(mvc.perform(get("/products/search/pa").header(HEADER, 1)), 400);
+        expectError(mvc.perform(get("/products/search")), 400);
+    }
+
+    @Test
+    void searchesByOptionalFilters() throws Exception {
+        String path = "/products/search";
+        mvc.perform(get(path).header(HEADER, 1)).andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(100))).andExpect(jsonPath("$[99].id").value(100));
+        mvc.perform(get(path).param("id", "2", "1", "2").header(HEADER, 1))
+                .andExpect(status().isOk()).andExpect(jsonPath("$", hasSize(2)))
+                .andExpect(jsonPath("$[0].id").value(1)).andExpect(jsonPath("$[1].id").value(2));
+        mvc.perform(get(path).param("activeIngredient", "CeT").header(HEADER, 1))
+                .andExpect(status().isOk()).andExpect(jsonPath("$[0].id").value(1));
+        mvc.perform(get(path).param("category", "skinCare").header(HEADER, 1))
+                .andExpect(status().isOk()).andExpect(jsonPath("$[0].id").value(2));
+        mvc.perform(get(path).param("name", "para").param("id", "1", "2").param("category", "medication")
+                        .param("activeIngredient", "cet").header(HEADER, 1))
+                .andExpect(status().isOk()).andExpect(jsonPath("$", hasSize(1))).andExpect(jsonPath("$[0].id").value(1));
+        mvc.perform(get(path).param("name", "acetamol").param("category", "skincare").header(HEADER, 1))
+                .andExpect(status().isOk()).andExpect(jsonPath("$").isEmpty());
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"name=", "name=pa", "activeIngredient=x", "category=abc", "category=", "id=", "id=-1", "id=abc"})
+    void rejectsInvalidSearchFilters(String filter) throws Exception {
+        String[] pair = filter.split("=", 2);
+        ResultActions result = mvc.perform(get("/products/search").param(pair[0], pair[1]).header(HEADER, 1));
+        expectError(result, 400);
+        result.andExpect(jsonPath("$.mensagem", org.hamcrest.Matchers.containsString(pair[0])));
     }
 
     @Test

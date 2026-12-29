@@ -19,6 +19,10 @@ public class ExceptionHandler {
 
     @org.springframework.web.bind.annotation.ExceptionHandler
     public ResponseEntity<ErrorResponse> invalidBody(MethodArgumentNotValidException exception) {
+        var fieldError = exception.getBindingResult().getFieldError();
+        if (fieldError != null && fieldError.isBindingFailure()) {
+            return error(400, "Valor inválido para o campo " + fieldError.getField() + ".");
+        }
         return error(400, exception.getBindingResult().getAllErrors().getFirst().getDefaultMessage());
     }
 

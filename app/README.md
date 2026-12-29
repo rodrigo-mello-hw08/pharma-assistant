@@ -18,7 +18,7 @@ Abra o endereço exibido pelo Vite. O catálogo fica em `/`, o login em `/login`
 | Prefixo usado pelo frontend | Destino local |
 | --- | --- |
 | `/api/catalog` | `http://localhost:8080` |
-| `/api/recommendation` | `http://localhost:9090` |
+| `/api/recommendation` | `http://localhost:8082` |
 
 Os destinos ficam em `vite.config.js`. O proxy remove o prefixo antes de encaminhar a requisição. As telas atuais usam apenas o catálogo. Em produção, configure esses encaminhamentos no servidor da aplicação e sirva `index.html` para as rotas do React Router.
 

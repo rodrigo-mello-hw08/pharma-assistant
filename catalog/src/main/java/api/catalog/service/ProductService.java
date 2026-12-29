@@ -1,6 +1,8 @@
 package api.catalog.service;
 
 import api.catalog.domain.Product;
+import api.catalog.domain.ProductSearch;
+import api.catalog.repository.ProductSpecifications;
 import api.catalog.exception.RegistroNaoEncontradoException;
 import api.catalog.repository.ProductRepository;
 import lombok.RequiredArgsConstructor;
@@ -20,9 +22,9 @@ public class ProductService {
         return products.findAll(Sort.by("id"));
     }
 
-    public List<Product> search(Long userId, String term) {
+    public List<Product> search(Long userId, ProductSearch filters) {
         users.requireUser(userId);
-        return products.findByNameContainingIgnoreCaseOrderByIdAsc(term);
+        return products.findAll(ProductSpecifications.matching(filters), Sort.by("id"));
     }
 
     public Product get(Long userId, Long id) {

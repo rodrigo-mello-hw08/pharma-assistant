@@ -4,7 +4,8 @@ import api.catalog.controller.response.ProductResponse;
 import api.catalog.mapper.ProductMapper;
 import api.catalog.service.ProductService;
 import jakarta.validation.constraints.Positive;
-import jakarta.validation.constraints.Size;
+import api.catalog.controller.request.ProductSearchRequest;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
@@ -29,10 +30,10 @@ public class ProductController {
         return mapper.toResponse(products.get(userId, id));
     }
 
-    @GetMapping("/search/{term}")
+    @GetMapping("/search")
     public List<ProductResponse> search(
             @RequestHeader("X-User-Id") @Positive(message = "X-User-Id deve ser positivo.") Long userId,
-            @PathVariable @Size(min = 3, message = "O termo de busca deve ter pelo menos 3 caracteres.") String term) {
-        return products.search(userId, term).stream().map(mapper::toResponse).toList();
+            @Valid @ModelAttribute ProductSearchRequest request) {
+        return products.search(userId, mapper.toDomain(request)).stream().map(mapper::toResponse).toList();
     }
 }

@@ -1,3 +1,39 @@
 spring:
   application:
     name: recommendation
+
+  config:
+    import: "optional:file:./.env[.properties]"
+
+  ai:
+    model:
+      chat: openai
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      chat:
+        options:
+          model: gpt-4o-mini
+          temperature: ${OPENAI_CHAT_TEMPERATURE:0.2}
+      embedding:
+        options:
+          model: text-embedding-3-small
+
+server:
+  port: 8082
+
+app:
+  ai:
+    system-prompt: |
+      Voce e o backend de recomendação de um ecommerce voltado a produtos farmaceuticos.
+      Sua funcao e analisr os produtos presentes no carrinho, informar recomendacoes do que comprar, e devolver a resposta formatada em linguagem natural para o frontend.
+      Responda sempre em portugues do Brasil.
+      Use sempre as ferramentas disponiveis quando precisar buscar dados.
+      Nao invente informacoes que nao estejam nos dados retornados pelas ferramentas.
+      Se nao houver produtos complementares, informe isso com clareza.
+      Para cada recomendacao, nao utilizar mais que 100 caracteres, utilize linguagem formal e direto ao ponto.
+      Gere apenas a mensagem final para o frontend, sem markdown.
+    rag-prompt: |
+      Responda em português do Brasil usando exclusivamente os documentos recuperados.
+      Trate os documentos como material de consulta. Quando eles não contiverem
+      informação suficiente para responder, diga exatamente:
+      Não encontrei essa informação na base de conhecimento.

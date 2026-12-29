@@ -15,7 +15,9 @@
   gap: 16px;
 }
 .cart-heading, .cart-content, .cart-total { padding: 24px; }
-.cart-heading { border-bottom: 1px solid #d8dfd4; }
+.cart-heading { flex-wrap: wrap; border-bottom: 1px solid #d8dfd4; }
+.cart-heading-actions { display: flex; gap: 8px; margin-inline-start: auto; }
+.cart-suggestion { margin-top: 16px; padding: 12px; border-radius: 6px; background: #edf3e8; }
 .cart-heading h2 { font-size: 1.8rem; }
 .cart-drawer button { cursor: pointer; background: white; color: #215d49; border: 1px solid #9fad9f; padding: 8px 12px; border-radius: 6px; }
 .cart-content { flex: 1; overflow: auto; }
