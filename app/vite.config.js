@@ -10,7 +10,7 @@ export default defineConfig({
         rewrite: path => path.replace(/^\/api\/catalog/, ''),
       },
       '/api/recommendation': {
-        target: 'http://localhost:9090',
+        target: 'http://localhost:8082',
         rewrite: path => path.replace(/^\/api\/recommendation/, ''),
       },
     },
