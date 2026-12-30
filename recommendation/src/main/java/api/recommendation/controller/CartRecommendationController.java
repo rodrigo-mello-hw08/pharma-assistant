@@ -1,7 +1,7 @@
 package api.recommendation.controller;
 
-import api.recommendation.controller.request.CartRecommendationRequest;
-import api.recommendation.controller.response.CartRecommendationResponse;
+import api.recommendation.domain.api.CartRecommendationRequest;
+import api.recommendation.domain.api.CartRecommendationResponse;
 import api.recommendation.service.CartRecommendationService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Positive;
@@ -21,7 +21,7 @@ public class CartRecommendationController {
     public ResponseEntity<CartRecommendationResponse> recommend(
             @RequestHeader("X-User-Id") @Positive long userId,
             @Valid @RequestBody CartRecommendationRequest request) {
-        return service.recommend(userId, request.cartId(), request.products())
+        return service.recommend(userId, request.cartId())
                 .map(ResponseEntity::ok)
                 .orElseGet(() -> ResponseEntity.noContent().build());
     }

@@ -1,4 +1,4 @@
-package api.recommendation.controller.response;
+package api.recommendation.domain.api;
 
 import api.recommendation.domain.RecommendationType;
 

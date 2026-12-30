@@ -27,8 +27,7 @@ export default function CartDrawer({ userId, cart, loading, error, onClose, onRe
   const ids = [...new Set(cart?.products.map(product => product.id))].sort((a, b) => a - b)
   const composition = JSON.stringify([userId, cart?.id, ids])
   if (result && result.composition !== composition) {
-    const keepConflict = result.conflict && result.userId === userId && result.cartId === cart?.id
-    setResult(keepConflict ? { ...result, composition } : null)
+    setResult(null)
   }
   const current = result?.composition === composition ? result : null
 
@@ -40,13 +39,11 @@ export default function CartDrawer({ userId, cart, loading, error, onClose, onRe
     pending.current = controller
     setResult({ composition, loading: true })
     try {
-      const suggestion = await recommendCart(userId, cart.id, ids, controller.signal)
+      const suggestion = await recommendCart(userId, cart.id, controller.signal)
       if (!controller.signal.aborted) setResult({ composition, suggestion })
     } catch (failure) {
       if (controller.signal.aborted) return
-      if (failure.status === 409) onRetry()
-      setResult({ composition, userId, cartId: cart.id, conflict: failure.status === 409, error: failure.status === 409
-        ? 'O carrinho mudou. Solicite uma nova sugestão.' : failure.message })
+      setResult({ composition, error: failure.message })
     }
   }
 
@@ -80,8 +77,8 @@ export default function CartDrawer({ userId, cart, loading, error, onClose, onRe
                   <strong>{product.name}</strong>
                   <span>{quantity} × {currency.format(product.price)}</span>
                 </div>
-                <button type="button" disabled={loading || !!error} onClick={() => onRemove(product.id)}
-                  aria-label={`Remover 1 unidade de ${product.name}`}>Remover 1 unidade</button>
+                <button type="button" className="cart-remove" disabled={loading || !!error} onClick={() => onRemove(product.id)}
+                  aria-label={`Remover 1 unidade de ${product.name}`}>Remover</button>
               </li>
             ))}</ul>
           ) : !loading && !error && <p>Seu carrinho está vazio.</p>}

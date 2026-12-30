@@ -1,4 +1,7 @@
-package api.recommendation.config;
+package api.recommendation.config.rag;
+
+import api.recommendation.rag.RagLoader;
+import api.recommendation.rag.DuplicateIngredientRules;
 
 import java.util.List;
 
@@ -16,6 +19,7 @@ import org.springframework.context.annotation.Configuration;
 public class RagIngestionConfig {
 
     private final RagLoader ragLoader;
+    private final DuplicateIngredientRules duplicateIngredientRules;
     private final VectorStore vectorStore;
 
     @Bean
@@ -28,6 +32,7 @@ public class RagIngestionConfig {
                 return;
             }
 
+            duplicateIngredientRules.load(documentos);
             vectorStore.add(documentos);
 
             log.info("RAG carregado com sucesso. Total de documentos ingeridos: {}", documentos.size());

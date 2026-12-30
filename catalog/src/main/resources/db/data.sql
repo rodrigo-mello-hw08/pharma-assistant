@@ -102,4 +102,6 @@ VALUES
     (97, 'Escova interdental - 0,4 mm', 'Escova interdental, versão 0,4 mm', 36.90, 'HYGIENE', NULL, NULL),
     (98, 'Escova interdental - 0,5 mm', 'Escova interdental, versão 0,5 mm', 43.90, 'HYGIENE', NULL, NULL),
     (99, 'Fita para fralda', 'Fita adesiva para fixação de fraldas', 50.90, 'HYGIENE', NULL, NULL),
-    (100, 'Escova para mamadeira', 'Escova de cabo longo para limpeza', 8.90, 'HYGIENE', NULL, NULL);
+    (100, 'Escova para mamadeira', 'Escova de cabo longo para limpeza', 8.90, 'HYGIENE', NULL, NULL),
+    (101, 'Paracetamol em gotas', 'Medicamento genérico em gotas', 15.90, 'MEDICATION', 'Paracetamol', NULL),
+    (102, 'Ibuprofeno em gotas', 'Medicamento genérico em gotas', 19.90, 'MEDICATION', 'Ibuprofeno', NULL);

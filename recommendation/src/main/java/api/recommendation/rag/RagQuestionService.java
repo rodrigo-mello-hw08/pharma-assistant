@@ -1,4 +1,4 @@
-package api.recommendation.service;
+package api.recommendation.rag;
 
 import api.recommendation.config.AppProperties;
 import org.springframework.ai.chat.client.ChatClient;

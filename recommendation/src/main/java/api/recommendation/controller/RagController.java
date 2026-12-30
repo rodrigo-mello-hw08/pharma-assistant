@@ -1,6 +1,6 @@
 package api.recommendation.controller;
 
-import api.recommendation.service.RagQuestionService;
+import api.recommendation.rag.RagQuestionService;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;

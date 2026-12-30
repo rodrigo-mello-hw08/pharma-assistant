@@ -1,4 +1,4 @@
-package api.recommendation.config;
+package api.recommendation.rag;
 
 import java.io.IOException;
 import java.util.ArrayList;
